@@ -13,7 +13,7 @@ const List = ({ items }: { items: ReactNode[] }) => <ul className="list-disc pl-
 const sections: { title: string; body: ReactNode }[] = [
   { title: "Introduction", body: <>
     <p>Argent Systems ("we", "us" or "our") respects your privacy and is committed to protecting your personal data.</p>
-    <p>This Privacy Policy explains how information may be collected, used and protected when you visit our website at <a href={SITE}>{SITE.replace("https://", "")}</a> or contact us.</p>
+    <p>This Privacy Policy explains how information may be collected, used and protected when you visit our website at <a href={SITE}>{SITE.replace("https://", "")}</a> or the Argent app at <a href="https://argent-phi.vercel.app">argent-phi.vercel.app</a>, or contact us.</p>
     <p>We aim to handle personal information responsibly and in accordance with applicable data protection legislation, including the General Data Protection Regulation (EU) 2016/679 (GDPR).</p>
     <p>Argent Systems is currently an independent project and is not a registered legal business.</p>
   </> },
@@ -25,6 +25,18 @@ const sections: { title: string; body: ReactNode }[] = [
     <p>When you visit our website, certain technical information may be processed by our hosting or infrastructure providers, including:</p>
     <List items={["IP address.", "Browser type and version.", "Device and operating system information.", "Pages visited.", "Date and time of access.", "Basic security and diagnostic information."]} />
     <p>The information actually collected depends on the website infrastructure and services in use.</p>
+  </> },
+  { title: "Using the Argent App", body: <>
+    <p>Argent is a training platform that banks provide to their own staff. When your employer gives you an account, we process:</p>
+    <List items={[
+      "Account details: your name, email address, job title, department and role (employee or manager), and a password stored only as a secure hash by our authentication provider.",
+      "Training records: your answers to simulations, scores, rubric feedback, experience points and when each attempt was made.",
+      "Company settings chosen by your employer, such as branding, enabled modules and the number of accounts.",
+    ]} />
+    <p>Your own results are visible to you. Managers of your bank can see the results of their team. Colleagues see only experience-point totals on the leaderboard, never your answers. People at other banks cannot see your data.</p>
+    <p>For account and training data, your employer decides why it is used and acts as the controller; Argent Systems processes it on their behalf. Scores support learning and must not be used as the basis for employment decisions.</p>
+    <p>The public demo needs no account. It uses a temporary anonymous session, and answers given in the demo are stored with fictional demo banks.</p>
+    <p>The app saves your sign-in session and language choice in your browser. This storage is essential for the app to work and is not used for tracking.</p>
   </> },
   { title: "How We Use Information", body: <>
     <p>Information may be used for the following purposes:</p>
@@ -49,7 +61,12 @@ const sections: { title: string; body: ReactNode }[] = [
   { title: "Sharing Information", body: <>
     <p>We do not sell or rent personal data.</p>
     <p>Information may be processed by third-party service providers where necessary to operate our website, including:</p>
-    <List items={["Website hosting providers.", "Cloud infrastructure providers.", "Email and communication services.", "Website security and technical support providers."]} />
+    <List items={[
+      "Website hosting providers: Vercel Inc. hosts the website and app.",
+      "Cloud infrastructure providers: Supabase Inc. provides the database and sign-in service that store account and training data.",
+      "Email and communication services.",
+      "Website security and technical support providers.",
+    ]} />
     <p>These providers may process information on our behalf and are expected to apply appropriate safeguards.</p>
     <p>We may also disclose information where required by law or where necessary to protect our legal rights.</p>
   </> },
