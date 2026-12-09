@@ -1,6 +1,18 @@
+# dependencies and build output
+node_modules/
+dist/
+
+# secrets: never commit real keys
 .env
 .env.*
-node_modules/
+!.env.example
+
+# tooling
+.vercel/
+supabase/.temp/
+.claude/settings.local.json
 .DS_Store
 Thumbs.db
-.claude/settings.local.json
+
+.vercel
+.env*

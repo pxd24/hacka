@@ -1,0 +1,81 @@
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/source-serif-4";
+@import "tailwindcss";
+
+/* Argent design tokens. Components use these names, never raw hex values.
+   Palette: Core brand (navy, slate, silver), Neutrals (parchment, mist, ink),
+   Learning accents (gold, ledger green, seal red).
+   --color-bank / --color-bank-accent are set per tenant at runtime
+   (see DemoProvider); the Argent brand itself never changes. */
+@theme {
+  --font-sans: "Inter Variable", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  --font-serif: "Source Serif 4 Variable", "Iowan Old Style", Georgia, serif;
+  --font-mono: "Cascadia Mono", Consolas, ui-monospace, monospace;
+
+  /* Core brand */
+  --color-navy: #0f1c3f;       /* Argent navy: headers, buttons, logo text */
+  --color-slate: #2b3f6b;      /* Slate navy: hover, links, secondary */
+  --color-silver: #a8aeb8;     /* Argent silver: logo coin, icons, dividers (decorative only) */
+
+  /* Neutrals */
+  --color-parchment: #f7f6f2;  /* page background */
+  --color-mist: #e6e8ec;       /* cards, borders, inputs */
+  --color-ink: #1e2330;        /* body text */
+  --color-ink-muted: #5a6172;  /* secondary text, 6.0:1 on parchment */
+  --color-white: #ffffff;
+
+  /* Learning accents */
+  --color-gold: #b8945a;       /* ranks, badges, progress (fills) */
+  --color-gold-ink: #7d6232;   /* gold as text, 5.1:1 on white */
+  --color-gold-soft: #f4ede1;
+  --color-ledger: #2f7d5b;     /* correct answers */
+  --color-ledger-soft: #e5f1eb;
+  --color-seal: #b3423a;       /* wrong answers */
+  --color-seal-soft: #f8e6e4;
+
+  --color-bank: #0f1c3f;
+  --color-bank-accent: #a8aeb8;
+
+  --radius-card: 0.75rem;
+  --radius-control: 0.5rem;
+  --shadow-card: 0 1px 2px rgb(15 28 63 / 0.05), 0 8px 24px -12px rgb(15 28 63 / 0.12);
+}
+
+@layer base {
+  html { color: var(--color-ink); background: var(--color-parchment); -webkit-font-smoothing: antialiased; }
+  h1, h2, h3, h4 { color: var(--color-navy); }
+  a { color: var(--color-slate); }
+  ::selection { background: var(--color-gold-soft); }
+  /* Visible focus everywhere: keyboard-only mode depends on it. */
+  :focus-visible { outline: 2px solid var(--color-slate); outline-offset: 2px; border-radius: 4px; }
+}
+
+@layer components {
+  .font-display { font-family: var(--font-serif); font-optical-sizing: auto; letter-spacing: -0.01em; }
+  .eyebrow { font-size: .75rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--color-ink-muted); }
+
+  .card { background: var(--color-white); border: 1px solid var(--color-mist); border-radius: var(--radius-card); box-shadow: var(--shadow-card); }
+  .legal { line-height: 1.65; }
+  .legal p, .legal li { color: var(--color-ink); }
+  .legal h3 { font-weight: 600; color: var(--color-navy); margin-top: 0.75rem; }
+  .legal a { color: #0a6cf0; text-decoration: underline; }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 2.75rem; padding: 0 1.25rem; border-radius: var(--radius-control); font-weight: 600; font-size: .9375rem; text-decoration: none; transition: background-color .15s, border-color .15s, color .15s; }
+  .btn:disabled { opacity: .45; cursor: not-allowed; }
+  .btn-primary { background: var(--color-navy); color: var(--color-white); }
+  .btn-primary:hover:not(:disabled) { background: var(--color-slate); }
+  .btn-secondary { background: var(--color-white); color: var(--color-navy); border: 1px solid var(--color-mist); }
+  .btn-secondary:hover:not(:disabled) { border-color: var(--color-silver); background: var(--color-parchment); }
+  .btn-on-dark { background: var(--color-white); color: var(--color-navy); }
+  .btn-on-dark:hover { background: var(--color-mist); }
+  .btn-ghost-dark { color: var(--color-white); border: 1px solid rgb(255 255 255 / .35); }
+  .btn-ghost-dark:hover { background: rgb(255 255 255 / .08); }
+
+  .field { background: var(--color-white); border: 1px solid var(--color-mist); border-radius: var(--radius-control); color: var(--color-ink); }
+
+  .badge { display: inline-flex; align-items: center; gap: .375rem; padding: .125rem .5rem; border-radius: 999px; font-size: .75rem; font-weight: 600; }
+  .badge-gold { background: var(--color-gold-soft); color: var(--color-gold-ink); }
+  .badge-correct { background: var(--color-ledger-soft); color: var(--color-ledger); }
+  .badge-wrong { background: var(--color-seal-soft); color: var(--color-seal); }
+  .badge-neutral { background: var(--color-mist); color: var(--color-ink-muted); }
+}
