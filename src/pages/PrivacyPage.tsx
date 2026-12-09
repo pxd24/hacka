@@ -13,7 +13,7 @@ const List = ({ items }: { items: ReactNode[] }) => <ul className="list-disc pl-
 const sections: { title: string; body: ReactNode }[] = [
   { title: "Introduction", body: <>
     <p>Argent Systems ("we", "us" or "our") respects your privacy and is committed to protecting your personal data.</p>
-    <p>This Privacy Policy explains how information may be collected, used and protected when you visit our website at <a href={SITE}>{SITE.replace("https://", "")}</a> or the Argent app at <a href="https://argent-phi.vercel.app">argent-phi.vercel.app</a>, or contact us.</p>
+    <p>This Privacy Policy explains how information may be collected, used and protected when you visit our website at <a href={SITE}>{SITE.replace("https://", "")}</a> or the Argent app at <a href="https://argent-software.vercel.app">argent-software.vercel.app</a>, or contact us.</p>
     <p>We aim to handle personal information responsibly and in accordance with applicable data protection legislation, including the General Data Protection Regulation (EU) 2016/679 (GDPR).</p>
     <p>Argent Systems is currently an independent project and is not a registered legal business.</p>
   </> },

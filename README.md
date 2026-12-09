@@ -1,6 +1,6 @@
 # Argent: banking workforce development
 
-**Live app:** https://argent-phi.vercel.app (try the demo without signing up: https://argent-phi.vercel.app/demo)
+**Live app:** https://argent-software.vercel.app (try the demo without signing up: https://argent-software.vercel.app/demo)
 
 See [BUILD_LOG.md](BUILD_LOG.md) for the model used and where users see its output.
 

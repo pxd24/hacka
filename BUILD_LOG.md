@@ -10,7 +10,7 @@
 
 ## Where the user sees it
 
-- **Feedback after each challenge:** open the demo at https://argent-phi.vercel.app/demo, pick a module, submit a challenge.
+- **Feedback after each challenge:** open the demo at https://argent-software.vercel.app/demo, pick a module, submit a challenge.
   The result screen (`/app/challenge/<id>`) shows the score, the rubric breakdown and the supervisor's feedback. That feedback is
   the rule-based output described above, not a model.
 - **Course structure:** the course model (specialisations → modules → challenges → rubric criteria, in `src/content/`) is what
